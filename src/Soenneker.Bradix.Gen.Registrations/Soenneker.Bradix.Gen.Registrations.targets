@@ -1,0 +1,27 @@
+<Project>
+    <PropertyGroup>
+        <BradixRegistrationsBuildEnabled Condition="'$(BradixRegistrationsBuildEnabled)' == ''">true</BradixRegistrationsBuildEnabled>
+        <BradixRegistrationsBuildTasksDllPath Condition="'$(BradixRegistrationsBuildTasksDllPath)' == ''">$(MSBuildThisFileDirectory)../buildTransitive/Soenneker.Bradix.Gen.Registrations.BuildTasks.dll</BradixRegistrationsBuildTasksDllPath>
+    </PropertyGroup>
+
+    <Target Name="PrepareBradixRegistrations" BeforeTargets="CoreCompile"
+            Condition="'$(BradixRegistrationsBuildEnabled)' == 'true' and '$(IsCrossTargetingBuild)' != 'true'">
+        <PropertyGroup>
+            <_BradixInput>$(IntermediateOutputPath)BradixRegistrations.inputs</_BradixInput>
+            <_BradixGraph>$(IntermediateOutputPath)BradixRegistrations.graph</_BradixGraph>
+        </PropertyGroup>
+        <ItemGroup>
+            <_BradixAssembly Include="@(ReferenceCopyLocalPaths);@(ReferencePath)" Condition="'%(Extension)' == '.dll'" />
+            <AdditionalFiles Include="$(_BradixGraph)" />
+            <AdditionalFiles Include="@(RazorComponent);@(Content)" Condition="'%(Extension)' == '.razor'" Exclude="@(AdditionalFiles)" />
+            <FileWrites Include="$(_BradixInput);$(_BradixGraph)" />
+        </ItemGroup>
+        <WriteLinesToFile File="$(_BradixInput)" Lines="@(_BradixAssembly->'%(FullPath)');@(BradixRegistration->'+%(Identity)')" Overwrite="true" WriteOnlyWhenDifferent="true" />
+        <CallTarget Targets="ComputeBradixRegistrations" />
+    </Target>
+
+    <Target Name="ComputeBradixRegistrations" Inputs="$(IntermediateOutputPath)BradixRegistrations.inputs;@(ReferencePath);@(ReferenceCopyLocalPaths);$(BradixRegistrationsBuildTasksDllPath)"
+            Outputs="$(IntermediateOutputPath)BradixRegistrations.graph">
+        <Exec Command="dotnet &quot;$(BradixRegistrationsBuildTasksDllPath)&quot; &quot;$(IntermediateOutputPath)BradixRegistrations.inputs&quot; &quot;$(IntermediateOutputPath)BradixRegistrations.graph&quot;" />
+    </Target>
+</Project>
