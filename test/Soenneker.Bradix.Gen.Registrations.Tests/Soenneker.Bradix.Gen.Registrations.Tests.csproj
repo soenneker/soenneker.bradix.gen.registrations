@@ -9,7 +9,7 @@
     <ItemGroup>
         <BradixRegistration Include="Soenneker.Bradix.BradixPopperContent" />
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
-        <PackageReference Include="Soenneker.Bradix.Suite" Version="11.0.533" />
+        <PackageReference Include="Soenneker.Bradix.Suite" Version="11.0.534" />
         <PackageReference Include="TUnit" Version="1.96.0" />
         <ProjectReference Include="../../src/Soenneker.Bradix.Gen.Registrations/Soenneker.Bradix.Gen.Registrations.csproj" ReferenceOutputAssembly="false" OutputItemType="Analyzer" />
         <ProjectReference Include="../../src/Soenneker.Bradix.Gen.Registrations.BuildTasks/Soenneker.Bradix.Gen.Registrations.BuildTasks.csproj" ReferenceOutputAssembly="false" />
